@@ -1,0 +1,51 @@
+name: 誤りの連絡・修正の提案
+description: 掲載の誤り、リンク切れ、載っていない会などを知らせる
+title: "誤りの連絡: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **投稿の前に**
+        - この投稿とアカウント名は、誰でも読める。
+        - 個人名、連絡先、懲戒に関する情報、事件の相談は書かないでほしい。
+        - 個人が運営する非公式のサイトのため、返事や修正に時間がかかることがある。
+  - type: input
+    id: page
+    attributes:
+      label: 対象のページ
+      description: サイトのリンクから来た場合は、自動で入る。
+    validations:
+      required: false
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 種類
+      options:
+        - 題名や日付の誤り
+        - リンク切れ、リンク先の誤り
+        - 載っていない会や団体
+        - 表示や動作の不具合
+        - その他の提案
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 内容
+      description: どの会の、どの記載を、どう直すとよいか。
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 根拠になるページのURL
+      description: 会の公式サイトなど。なければ空欄でよい。
+    validations:
+      required: false
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 確認
+      options:
+        - label: 投稿が公開されること、個人名や懲戒に関する情報を書かないことを確認した。
+          required: true
